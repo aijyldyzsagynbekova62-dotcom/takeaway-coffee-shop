@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Takeaway Coffee Shop</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #34251f;
+        }
+
+        header {
+            padding: 24px 8%;
+            background: #4b3027;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 36px auto;
+            padding: 0 20px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #7a4935;
+        }
+
+        form {
+            display: grid;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        input, button {
+            padding: 11px;
+            border: 1px solid #c9b9ad;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #7a4935;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 14px;
+            background: #e1f2df;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>Takeaway Coffee Shop</h1>
+    <a th:href="@{/admin/menu}">Admin panel</a>
+</header>
+
+<main>
+    <h2>Our menu</h2>
+
+    <p class="message"
+       th:if="${successMessage}"
+       th:text="${successMessage}">
+        Your order has been placed.
+    </p>
+
+    <p th:if="${#lists.isEmpty(menuItems)}">There are no available items.</p>
+
+    <section class="menu">
+        <article class="card" th:each="item : ${menuItems}">
+            <h3 th:text="${item.name}">Cappuccino</h3>
+            <p th:text="${item.category}">Coffee</p>
+            <p th:text="${item.description}">Coffee description</p>
+            <p class="price">
+                <span th:text="${item.price}">220</span> сом
+            </p>
+
+            <form th:action="@{/orders}" method="post">
+                <input type="hidden" name="menuItemId" th:value="${item.id}">
+
+                <label>
+                    Your name
+                    <input type="text" name="customerName" required>
+                </label>
+
+                <label>
+                    Phone
+                    <input type="tel" name="phone" required>
+                </label>
+
+                <label>
+                    Quantity
+                    <input type="number" name="quantity" value="1" min="1" required>
+                </label>
+
+                <button type="submit">Place order</button>
+            </form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

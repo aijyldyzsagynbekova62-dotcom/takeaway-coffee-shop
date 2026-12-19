@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #34251f;
+            text-align: center;
+        }
+
+        .error-card {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        a {
+            color: #7a4935;
+        }
+    </style>
+</head>
+
+<body>
+<section class="error-card">
+    <h1>Something went wrong</h1>
+    <h2 th:text="${status}">400</h2>
+    <p th:text="${message}">Please check your request.</p>
+    <a th:href="@{/}">Return to the menu</a>
+</section>
+</body>
+</html>

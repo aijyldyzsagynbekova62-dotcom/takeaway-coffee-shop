@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu item form</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #34251f;
+        }
+
+        main {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        input, textarea, button {
+            padding: 11px;
+            border: 1px solid #c9b9ad;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #7a4935;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #a33c32;
+        }
+
+        .checkbox {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <h1 th:text="${menuItem.id == null ? 'Add menu item' : 'Edit menu item'}">
+        Menu item
+    </h1>
+
+    <form th:object="${menuItem}"
+          th:action="${menuItem.id == null ? '/admin/menu' : '/admin/menu/edit/' + menuItem.id}"
+          method="post">
+
+        <label>
+            Name
+            <input type="text" th:field="*{name}" maxlength="80" required>
+            <span class="error" th:errors="*{name}"></span>
+        </label>
+
+        <label>
+            Description
+            <textarea th:field="*{description}" maxlength="300"></textarea>
+        </label>
+
+        <label>
+            Price
+            <input type="number" th:field="*{price}"
+                   min="0.01" step="0.01" required>
+            <span class="error" th:errors="*{price}"></span>
+        </label>
+
+        <label>
+            Category
+            <input type="text" th:field="*{category}" maxlength="30" required>
+            <span class="error" th:errors="*{category}"></span>
+        </label>
+
+        <label class="checkbox">
+            <input type="checkbox" th:field="*{available}">
+            Available
+        </label>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a th:href="@{/admin/menu}">Back to menu list</a></p>
+</main>
+</body>
+</html>
